@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natalia Galvis Arias — Development Economics</title>
+<meta name="description" content="Natalia Galvis Arias — PhD candidate in Development Economics, University of Manchester. Job market paper: Who Answers the Call? Experimental Evidence on Operator Gender and Algorithmic Decision Support in Emergency Response.">
+<meta property="og:title" content="Natalia Galvis Arias — Development Economics, University of Manchester">
+<meta property="og:description" content="Job market paper: Who Answers the Call? A pre-registered 2×2 RCT at Bogotá's emergency response centre on operator gender and AI decision support.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d0a5e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23f2b51d'%3ENGA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Natalia Galvis Arias",
+  "jobTitle": "PhD Candidate in Development Economics",
+  "affiliation": [
+    {"@type": "Organization", "name": "The University of Manchester"},
+    {"@type": "Organization", "name": "World Bank Group"}
+  ],
+  "url": "https://nataliagalvisarias.github.io/",
+  "sameAs": [
+    "https://orcid.org/0009-0004-1346-5138",
+    "https://github.com/nataliagalvisarias",
+    "https://www.linkedin.com/in/nataliagalvisarias",
+    "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=8711602"
+  ]
+}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121016);
+  --ink: light-dark(#17151c, #ece9f1);
+  --mute: light-dark(#5d5866, #a9a3b3);
+  --rule: light-dark(#e4e1ea, #2c2834);
+  --soft: light-dark(#f6f3f9, #1b1821);
+  --plum: light-dark(#5a1287, #c9a2ec);
+  --field: #3d0a5e;
+  --gold: #f2b51d;
+  --onfield: #f4eefa;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16.5px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
+}
+a { color: var(--plum); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 {
+  font-family: 'Inter Tight', Inter, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin: 0;
+}
+h2 { font-size: clamp(28px, 3.2vw, 36px); margin-bottom: 8px; }
+h3 { font-size: 20px; line-height: 1.3; letter-spacing: -0.012em; }
+p { margin: 0 0 12px; max-width: 68ch; }
+
+.wrap { max-width: 1160px; margin: 0 auto; }
+.band { padding: clamp(44px, 6vw, 80px) max(5vw, 18px); }
+.band + .band { border-top: 1px solid var(--rule); }
+.lede { color: var(--mute); font-size: 17px; max-width: 64ch; margin-bottom: 28px; }
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 max(5vw, 18px);
+  height: 60px;
+}
+nav .me {
+  font-family: 'Inter Tight', Inter, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav .links {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  margin-left: auto;
+  scrollbar-width: none;
+}
+nav .links a {
+  flex: none;
+  color: var(--mute);
+  text-decoration: none;
+  font-size: 14.5px;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+nav .links a:hover, nav .links a.on { color: var(--ink); background: var(--soft); }
+nav .links a.jm { color: var(--plum); font-weight: 600; }
+.theme-btn {
+  flex: none;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.theme-btn:hover { border-color: var(--plum); }
+
+/* Hero */
+.hero {
+  background: var(--field);
+  color: var(--onfield);
+  padding: clamp(36px, 5vw, 72px) max(5vw, 18px);
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+.id-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--gold);
+}
+.hero h1 {
+  font-size: clamp(34px, 4.4vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+.hero .role {
+  font-size: 16px;
+  margin: 0 0 18px;
+  color: #e2d4ef;
+  line-height: 1.5;
+}
+.hero .agenda {
+  font-size: 17px;
+  color: #fff;
+  max-width: 48ch;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+.status i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  white-space: nowrap;
+}
+.btn.main { background: var(--gold); border-color: var(--gold); color: #1d1208; font-weight: 600; }
+.btn:hover { background: rgba(255, 255, 255, 0.12); }
+.btn.main:hover { background: #ffc93d; }
+
+.mailrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+.mailrow a { color: #e2d4ef; text-decoration: underline; }
+.mailrow a:hover { color: #fff; }
+.copy-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 12.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* JMP Plate */
+.plate {
+  background: #fff;
+  color: #17151c;
+  border-radius: 16px;
+  padding: clamp(20px, 2.6vw, 32px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+}
+.plate .lab {
+  display: inline-block;
+  background: var(--gold);
+  color: #1d1208;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.plate h2 {
+  font-size: clamp(20px, 1.9vw, 24px);
+  line-height: 1.22;
+  margin: 12px 0 8px;
+  color: #17151c;
+}
+.plate .one { color: #4c4655; font-size: 15px; margin-bottom: 16px; }
+.design {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  font-size: 13.5px;
+  align-items: stretch;
+}
+.design .colh { text-align: center; color: #6b6575; padding: 2px 4px 4px; font-weight: 500; }
+.design .rowh {
+  color: #6b6575;
+  padding-right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-weight: 500;
+}
+.cell {
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f3eef8;
+  color: #2b2333;
+}
+.cell.t { background: #3d0a5e; color: #fff; }
+.cell b { font-weight: 600; font-size: 14px; }
+.cell span { font-size: 12.5px; opacity: 0.85; }
+.designnote { font-size: 13px; color: #6b6575; margin: 10px 0 0; }
+.figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 6px;
+  border-top: 1px solid #e7e2ee;
+  padding-top: 14px;
+}
+.figs b {
+  display: block;
+  font-family: 'Inter Tight', Inter, sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.figs div { font-size: 13px; color: #5d5866; }
+.plinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pl {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--plum);
+  white-space: nowrap;
+}
+.pl:hover { background: var(--soft); }
+.pl.off { color: var(--mute); font-weight: 400; border-style: dashed; }
+.plate .pl { border-color: #d9d2e3; color: #5a1287; }
+.plate .pl:hover { background: #f3eef8; }
+.plate .pl.main { background: #5a1287; color: #fff; border-color: #5a1287; }
+.plate .pl.main:hover { background: #470d6b; }
+.plate .pl.off { color: #6b6575; }
+
+/* About / Research Agenda */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.facts { border-top: 2px solid var(--ink); margin: 0; }
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.facts dt { color: var(--mute); font-weight: 500; }
+.facts dd { margin: 0; }
+
+/* Papers */
+.paper {
+  display: grid;
+  grid-template-columns: 11.5em minmax(0, 1fr);
+  gap: 24px;
+  padding: 30px 0;
+  border-top: 1px solid var(--rule);
+}
+.paper:last-child { border-bottom: 1px solid var(--rule); }
+.paper .kindcol { font-size: 14px; color: var(--mute); line-height: 1.45; }
+.chip {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--plum);
+  margin-bottom: 6px;
+}
+.chip.jm { background: var(--gold); color: #1d1208; }
+.paper.jmp {
+  background: var(--soft);
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  padding: 28px;
+  margin-bottom: 12px;
+}
+.meta { color: var(--mute); font-size: 14.5px; margin: 6px 0 12px; }
+.kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.kw li {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--mute);
+}
+
+/* Code & Data Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+}
+.card {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card .kind { font-size: 13px; color: var(--mute); font-weight: 500; }
+.card p { font-size: 15px; color: var(--mute); margin: 0; }
+.card .go {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* Methods */
+.methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 28px;
+}
+.methods h3 { font-size: 17px; margin-bottom: 10px; }
+.methods ul { margin: 0; padding: 0; list-style: none; }
+.methods li { padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+
+/* Timelines (Teaching & Experience) */
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.tl .yr { color: var(--mute); font-size: 14.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl b { font-weight: 600; }
+.tl .org { color: var(--mute); }
+.tl p { font-size: 15px; margin: 4px 0 0; }
+
+/* References */
+.refs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+}
+.ref-card {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 20px;
+  background: var(--soft);
+}
+.ref-card h3 { font-size: 18px; margin-bottom: 4px; }
+.ref-card .ref-role { font-size: 14px; color: var(--mute); margin-bottom: 10px; line-height: 1.4; }
+.ref-card a { font-size: 14px; }
+
+/* CV Band & Footer */
+.cvband { background: var(--field); color: var(--onfield); }
+.cvband h2 { color: #fff; }
+.cvband p { color: #e2d4ef; }
+.cvband .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-items: center;
+  justify-content: space-between;
+}
+footer { padding: 28px max(5vw, 18px); font-size: 14px; color: var(--mute); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+.rise { animation: rise 0.6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 900px) {
+  .hero .wrap, .about { grid-template-columns: minmax(0, 1fr); }
+  .paper { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 600px) {
+  nav .me { display: none; }
+  nav .links { margin-left: 0; }
+  .tl li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .figs b { font-size: 22px; }
+  .id-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="me" href="#top">Natalia Galvis Arias</a>
+    <div class="links" id="navlinks">
+      <a class="jm" href="#jmp">Job market paper</a>
+      <a href="#about">Agenda</a>
+      <a href="#research">Research</a>
+      <a href="#code">Code &amp; data</a>
+      <a href="#methods">Methods</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#experience">Experience</a>
+      <a href="#references">References</a>
+      <a href="#cv">CV</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">◐</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="rise">
+      <div class="id-row">
+        <!-- Replace the div below with <img class="avatar" src="./photo.jpg" alt="Natalia Galvis Arias"> once your headshot is uploaded -->
+        <div class="avatar" aria-hidden="true">NGA</div>
+        <h1>Natalia Galvis Arias</h1>
+      </div>
+      <p class="role">
+        PhD Candidate in Development Economics, University of Manchester<br>
+        Research Fellow, World Bank Group — Women, Business and the Law
+      </p>
+      <p class="agenda">
+        I study how public institutions detect, classify, and respond to violence against women — and how algorithms change those decisions — using field experiments, quasi-experimental designs, and NLP on administrative data from Bogotá.
+      </p>
+      <span class="status"><i></i>On the 2027–28 economics job market</span>
+      <div class="cta">
+        <a class="btn main" href="./Job_Market_CV.pdf">CV (PDF)</a>
+        <a class="btn" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=8711602">SSRN</a>
+        <a class="btn" href="https://github.com/nataliagalvisarias">GitHub</a>
+        <a class="btn" href="https://orcid.org/0009-0004-1346-5138">ORCID</a>
+        <a class="btn" href="https://www.linkedin.com/in/nataliagalvisarias">LinkedIn</a>
+      </div>
+      <div class="mailrow">
+        <a href="mailto:natalia.galvisarias@manchester.ac.uk" id="emailLink">natalia.galvisarias@manchester.ac.uk</a>
+        <button class="copy-btn" id="copyEmail" type="button">Copy</button>
+      </div>
+    </div>
+
+    <article class="plate rise" id="jmp" style="animation-delay:.1s" aria-labelledby="jmptitle">
+      <span class="lab">Job Market Paper</span>
+      <h2 id="jmptitle">Who Answers the Call? Experimental Evidence on Operator Gender and Algorithmic Decision Support in Emergency Response</h2>
+      <p class="one">A pre-registered 2×2 field experiment at Bogotá's Emergency Response Center (C4): does NLP-based decision support improve risk classification accuracy for violence-against-women calls, and does it narrow gender gaps between operators?</p>
+      <div class="design" role="img" aria-label="Two by two design: operator gender crossed with randomised access to machine-learning decision support">
+        <span></span><span class="colh">No ML support</span><span class="colh">ML decision support (randomised)</span>
+        <span class="rowh">Women operators</span><div class="cell"><b>Control</b><span>own judgement</span></div><div class="cell t"><b>Treated</b><span>risk suggestion, flagged factors, confidence</span></div>
+        <span class="rowh">Men operators</span><div class="cell"><b>Control</b><span>own judgement</span></div><div class="cell t"><b>Treated</b><span>can override the algorithm</span></div>
+      </div>
+      <p class="designnote">Accuracy is benchmarked against a blind expert consensus of Comisarías de Familia specialists across 41 weighted panels. IRB approved, University of Manchester.</p>
+      <div class="figs">
+        <div><b>275</b>emergency operators</div>
+        <div><b>5,440</b>call classifications</div>
+        <div><b>217</b>expert benchmark raters</div>
+      </div>
+      <div class="plinks">
+        <a class="pl main" href="https://www.socialscienceregistry.org/trials/17873">Pre-registration · AEARCTR-0017873</a>
+        <a class="pl" href="https://doi.org/10.1257/rct.17873-1.0">Registry DOI</a>
+        <span class="pl off">Draft available Jan 2027 (on request)</span>
+      </div>
+    </article>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Research agenda</h2>
+      <p>My dissertation, <em>Three Essays on Domestic Violence and Public Policy in Bogotá, Colombia</em>, follows a report of violence from the household to the state: what makes women report, how frontline staff judge the risk, and whether shocks to city services change violence itself.</p>
+      <p>The job market paper is a field experiment inside the emergency system. A companion paper compares rule-based, algorithmic, and expert risk classifications using the Comisarías de Familia's judgements, and two further working papers use quasi-experimental variation from care infrastructure and water rationing. All rest on measurement I built: an NLP classifier for 376,149 emergency-call transcripts and georeferenced incident data.</p>
+      <p>At the World Bank's Women, Business and the Law team I apply the same measurement-and-causality approach to legal data, building multi-agent AI pipelines with human-in-the-loop verification to reconstruct statutory panels for 190+ economies since 1970, construct new cross-country legal datasets on women in forced displacement, and evaluate how legal reforms affect women's economic outcomes[cite: 71, 73, 74].</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Fields</dt><dd>Development, gender, and public economics</dd></div>
+      <div><dt>Methods</dt><dd>RCTs, staggered DiD, spatial RD, NLP, and machine learning</dd></div>
+      <div><dt>Education</dt><dd>Ph.D. Development Economics, University of Manchester (expected 2027) · M.Sc. Public Policy, <em>cum laude</em>, Universidad de los Andes (2019) · B.A. Philosophy &amp; Mathematics, Universidad de Antioquia (2016)</dd></div>
+      <div><dt>Languages</dt><dd>Spanish (native), English (fluent), French (intermediate)</dd></div>
+      <div><dt>Citizenship</dt><dd>Colombia</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:natalia.galvisarias@manchester.ac.uk">natalia.galvisarias@manchester.ac.uk</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p class="lede">Working papers, replication packages, and pre-analysis plans. Public drafts are hosted on <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=8711602">SSRN</a>.</p>
+
+    <article class="paper jmp">
+      <div class="kindcol"><span class="chip jm">Job Market Paper</span><br>Field experiment</div>
+      <div>
+        <h3>Who Answers the Call? Experimental Evidence on Operator Gender and Algorithmic Decision Support in Emergency Response</h3>
+        <p class="meta">With Bogotá's Emergency Response Center (C4) and the Comisarías de Familia · IRB approved, University of Manchester · Registered as <em>Operator Gender Effects and NLP Calibration in VAW Emergency Response</em></p>
+        <p>Emergency operators decide which violence-against-women calls are high risk, and errors cost lives. In a 2×2 factorial RCT, 275 operators each classify about 20 archived, de-identified call transcripts; half are randomly given a machine-learning decision support tool that suggests a risk level, highlights risk factors, and reports confidence, which they can override. Accuracy is benchmarked against a blind expert consensus of Comisarías de Familia specialists organised into 41 role-weighted panels. The NLP engine extracts more than 100 linguistic markers per call, applies Spanish negation detection calibrated to local usage, and is validated against human-coded gold-standard labels.</p>
+        <p>The three pre-registered primary questions: whether algorithmic support improves accuracy and the detection of high-risk cases; whether women and men operators classify risk differently; and whether the algorithm narrows that gap.</p>
+        <ul class="kw"><li>RCT</li><li>Human–AI decision-making</li><li>NLP</li><li>Gender</li><li>Emergency response</li></ul>
+        <div class="plinks">
+          <a class="pl main" href="https://www.socialscienceregistry.org/trials/17873">Pre-registration · AEARCTR-0017873</a>
+          <a class="pl" href="https://github.com/nataliagalvisarias/NLP_Domestic_Violence_Bogota">Classifier code</a>
+          <span class="pl off">Draft available Jan 2027 (on request)</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="kindcol"><span class="chip">Working paper</span><br>NLP &amp; expert judgement</div>
+      <div>
+        <h3>Who Decides What’s Dangerous? Rules, Experts, and AI in Domestic-Violence Triage</h3>
+        <p class="meta">Línea 123 calls and Comisarías de Familia calibration panels, Bogotá · Draft, December 2026</p>
+        <p>I compare a 2025 rule-based operational taxonomy and a deployed NLP system with independent risk judgements by specialists from Bogotá's Comisarías de Familia across a dedicated calibration sample: 4,415 votes from 179 experts in 52 panels across 40 offices, on 944 emergency calls. The deployed system agrees with the expert reference on 48.7% of calls (High-risk precision 0.92, recall 0.45), and the result holds across seven alternative constructions of the reference. Divergence concentrates where the rules assign Low risk: 129 of 221 system-Low calls receive an expert-High reference, often calls with physical violence but no other rule trigger.</p>
+        <p>Experts differ systematically in their escalation thresholds and dispute the same calls repeatedly. A three-level model trained on the expert reference reaches a High-risk AUROC of 0.83 in grouped cross-validation. I argue that decision-support tools should report this uncertainty rather than present one label as correct.</p>
+        <ul class="kw"><li>NLP</li><li>Expert judgement</li><li>Risk classification</li><li>Administrative data</li><li>Uncertainty</li></ul>
+        <div class="plinks">
+          <a class="pl" href="https://github.com/nataliagalvisarias/NLP_Domestic_Violence_Bogota">Classifier code</a>
+          <span class="pl off">Draft on request</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="kindcol"><span class="chip">Working paper</span><br>Difference-in-differences</div>
+      <div>
+        <h3>Care Infrastructure and Violence against Women: Evidence from Bogotá, Colombia</h3>
+        <p>Bogotá's Care Blocks (<em>Manzanas del Cuidado</em>) are the first large-scale public care infrastructure in Latin America and the Caribbean. Using their staggered rollout across cadastral zones in a dynamic difference-in-differences design, I build an NLP classifier for 376,149 emergency-call transcripts (2021–2023) and find that VAW-related emergency calls rise by 68% within five months, while high-risk incidents do not change, consistent with lower reporting barriers rather than more severe abuse.</p>
+        <ul class="kw"><li>Difference-in-differences</li><li>NLP</li><li>Gender-based violence</li><li>Care infrastructure</li></ul>
+        <div class="plinks">
+          <a class="pl" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5812782">SSRN working paper</a>
+          <a class="pl" href="https://github.com/nataliagalvisarias/NLP_Domestic_Violence_Bogota">Classifier code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="kindcol"><span class="chip">Working paper</span><br>Spatial RD</div>
+      <div>
+        <h3>Does Scheduled Urban Water Rationing Increase Reported Domestic Violence? Evidence from Bogotá's Rotating Rationing Policy</h3>
+        <p>From April 2024 to April 2025, Bogotá cut water on a rotating schedule across twelve hydraulic service polygons, nine shifts, and twenty shared boundaries. A boundary-specific spatial regression discontinuity design on more than 20,000 georeferenced incidents yields precisely estimated null effects and provides a flexible multi-cutoff framework for infrastructure networks.</p>
+        <ul class="kw"><li>Spatial RD</li><li>Urban infrastructure</li><li>Domestic violence</li><li>Geospatial analysis</li></ul>
+        <div class="plinks">
+          <a class="pl" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6978878">SSRN working paper</a>
+          <a class="pl" href="https://doi.org/10.5281/zenodo.23700240">Replication package · Zenodo</a>
+          <a class="pl" href="https://github.com/nataliagalvisarias/Bogota_water_rationing_replication">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="kindcol"><span class="chip">Work in progress</span><br>World Bank WBL</div>
+      <div>
+        <h3>Where Does Anti-Discrimination Law Bind? Bank Proximity and the Gender Gap in Financial Inclusion</h3>
+        <p class="meta">With Ana María Tribín, Ivette Contreras, and Daniela Behr (World Bank Group)</p>
+        <p>Using a triple-difference design exploiting Ethiopia's Financial Consumer Protection Directive alongside geospatial bank-branch proximity, we evaluate when statutory anti-discrimination mandates translate into measurable gains in women's account ownership and credit access.</p>
+        <ul class="kw"><li>Triple-difference</li><li>Financial inclusion</li><li>Gender law</li><li>Geospatial economics</li></ul>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="kindcol"><span class="chip">Work in progress</span><br>World Bank WBL</div>
+      <div>
+        <h3>The Role of Legal Frameworks in Forced Displacement Dynamics</h3>
+        <p class="meta">With Ana María Tribín, Fabiola Saavedra Caballero, Shantel Chakara, Héloïse Groussard, Giacomo Tabacco, and Julia Braunmiller (World Bank Group)</p>
+        <p>We develop a conceptual framework, questionnaire, and coding methodology to construct a new cross-country dataset measuring the legal rights of women in migration and forced displacement across 24 major host economies[cite: 71, 73]. To scale legal coding reliably, we implement a multi-agent AI pipeline—separating orchestrator, executor, independent verifier, and human-arbiter escalation roles—that links statutory answers directly to primary legal texts and iteratively tests rules against human expert review[cite: 73, 74, 75, 78, 82].</p>
+        <ul class="kw"><li>Forced displacement</li><li>Legal measurement</li><li>Multi-agent AI</li><li>Human-in-the-loop</li><li>Gender law</li></ul>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="kindcol"><span class="chip">Work in progress</span><br>World Bank WBL</div>
+      <div>
+        <h3>AI-Assisted Coding of Legal Data: Reconstructing Women, Business and the Law Panels</h3>
+        <p class="meta">With Ana María Tribín and Fabiola Saavedra Caballero (World Bank Group)</p>
+        <p>Multi-agent and retrieval-augmented LLM pipelines, with human-in-the-loop validation, to reconstruct historical legal-compliance panels for 190+ economies (1970–2024) and to test how AI assistance affects coder accuracy and automation bias.</p>
+        <ul class="kw"><li>LLM agents</li><li>Legal measurement</li><li>Human-in-the-loop</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="code">
+  <div class="wrap">
+    <h2>Code, data, and replication</h2>
+    <p class="lede">Public code on GitHub; versioned replication packages archived on Zenodo with DOIs. Restricted emergency-call records are available through the data custodian.</p>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="methods">
+  <div class="wrap">
+    <h2>Methods and tools</h2>
+    <p class="lede">Identification first, then measurement built for the question.</p>
+    <div class="methods" id="methodlist"></div>
+  </div>
+</section>
+
+<section class="band" id="teaching">
+  <div class="wrap">
+    <h2>Teaching</h2>
+    <p class="lede">Undergraduate and postgraduate economics instruction at the University of Manchester (teaching certificate, economics faculty) and Universidad de los Andes.</p>
+    <ul class="tl" id="teach"></ul>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">Policy research inside government, international organisations, and academia.</p>
+    <ul class="tl" id="exp"></ul>
+  </div>
+</section>
+
+<section class="band" id="references">
+  <div class="wrap">
+    <h2>References</h2>
+    <p class="lede">Available upon request or via the standard academic job market portals.</p>
+    <div class="refs">
+      <div class="ref-card">
+        <h3>Prof. Upasak Das</h3>
+        <p class="ref-role">Presidential Fellow &amp; Senior Lecturer in Economics of Poverty Reduction<br>Global Development Institute, University of Manchester</p>
+        <a href="mailto:upasak.das@manchester.ac.uk">upasak.das@manchester.ac.uk</a>
+      </div>
+      <div class="ref-card">
+        <h3>Co-Supervisor / Reference 2</h3>
+        <p class="ref-role">Department of Economics / Global Development Institute<br>University of Manchester</p>
+        <a href="mailto:reference2@manchester.ac.uk">reference2@manchester.ac.uk</a>
+      </div>
+      <div class="ref-card">
+        <h3>Dr. Ana María Tribín Uribe</h3>
+        <p class="ref-role">Senior Economist, Women, Business and the Law<br>World Bank Group</p>
+        <a href="mailto:atribinuribe@worldbank.org">atribinuribe@worldbank.org</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band cvband" id="cv">
+  <div class="wrap">
+    <div>
+      <h2>Curriculum vitae</h2>
+      <p>Two pages: papers, research and policy positions, teaching, and methods. Updated December 2026.</p>
+    </div>
+    <div class="cta" style="margin:0">
+      <a class="btn main" href="./Job_Market_CV.pdf">Download CV (PDF)</a>
+      <a class="btn" href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=8711602">SSRN</a>
+      <a class="btn" href="https://orcid.org/0009-0004-1346-5138">ORCID</a>
+      <a class="btn" href="https://www.linkedin.com/in/nataliagalvisarias">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Natalia Galvis Arias · University of Manchester</span>
+    <a href="mailto:natalia.galvisarias@manchester.ac.uk">natalia.galvisarias@manchester.ac.uk</a>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const projects = [
+    {
+      kind: "Python · Jupyter",
+      title: "NLP domestic-violence risk classifier",
+      text: "Classifies 376,149 Línea 123 emergency-call transcripts (2021–2023) into high, moderate, and low risk, with negation handling, engineered features, and hybrid rule-plus-random-forest inference validated against human coding.",
+      links: [["GitHub repository", "https://github.com/nataliagalvisarias/NLP_Domestic_Violence_Bogota"]]
+    },
+    {
+      kind: "R · v2.0.0 · CC BY 4.0 / MIT",
+      title: "Water rationing spatial RD — replication package",
+      text: "R scripts, hydraulic and rationing-calendar inputs, aggregate count panels, codebook, and outputs. An independent run reproduced all nine tables and 43 output files.",
+      links: [
+        ["Zenodo DOI", "https://doi.org/10.5281/zenodo.23700240"],
+        ["GitHub", "https://github.com/nataliagalvisarias/Bogota_water_rationing_replication"]
+      ]
+    },
+    {
+      kind: "AEA RCT Registry",
+      title: "Pre-registration: operator gender and NLP decision support",
+      text: "Design, sample, primary outcomes, and analysis plan for the job market paper, registered February 2026 before the intervention.",
+      links: [["AEARCTR-0017873", "https://www.socialscienceregistry.org/trials/17873"]]
+    }
+  ];
+  document.getElementById('projects').innerHTML = projects.map(o => `
+    <article class="card">
+      <span class="kind">${esc(o.kind)}</span>
+      <h3>${esc(o.title)}</h3>
+      <p>${esc(o.text)}</p>
+      <span class="go">${o.links.map(([t, u]) => `<a href="${esc(u)}">${esc(t)} →</a>`).join('')}</span>
+    </article>
+  `).join('');
+
+  const methods = [
+    ["Causal inference", ["Randomised controlled trials and pre-registration", "Staggered difference-in-differences", "Spatial regression discontinuity", "Triple-difference & policy evaluation"]],
+    ["AI and NLP", ["Spanish text classification and negation detection", "Calibrated random forests", "LLM agents and multi-agent architectures", "Human-in-the-loop systems"]],
+    ["Data", ["Large administrative records", "Georeferenced incident data", "Cross-economy legal text corpora (190+ economies)", "Expert-panel design"]],
+    ["Software", ["Python", "R", "Stata", "QGIS", "LaTeX and Git"]]
+  ];
+  document.getElementById('methodlist').innerHTML = methods.map(([h, l]) => `
+    <div><h3>${esc(h)}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  `).join('');
+
+  const teach = [
+    ["2023–present", "Graduate Teaching Assistant & Instructor", "University of Manchester", "Economics for Public Policy (ECON20431), Digital Economy (BMAN31952), Microeconomics for Business, Economic Principles (BMAN10001), Economic Analysis (BMAN24431), and Development Research (MGDI70982)."],
+    ["2022–2023", "Adjunct Instructor", "Universidad de los Andes, Bogotá", "Poverty and Inequality."]
+  ];
+  const exp = [
+    ["2026–present", "Research Fellow", "World Bank Group, Women, Business and the Law", "Estimate the effects of legal reforms on gender-equality outcomes; build multi-agent AI pipelines with human-in-the-loop verification to reconstruct historical legal-compliance panels (190+ economies, 1970–2024) and construct cross-country datasets on women in forced displacement."],
+    ["2023–present", "PhD Candidate", "University of Manchester", "Three Essays on Domestic Violence and Public Policy in Bogotá, Colombia."],
+    ["2022–2023", "Social Policy Consultant", "Bogotá City Government", "Designed and evaluated the Guaranteed Minimum Income programme, including cost-effectiveness and poverty-impact analysis."],
+    ["2021–2022", "Research Coordinator", "Oxford Poverty and Human Development Initiative (OPHI)", "Coordinated regional Multidimensional Poverty Index applications across Latin America."],
+    ["2020–2022", "Crime Analysis Lead", "Security and Justice Department, Bogotá", "Led gender-sensitive crime analysis and the evaluation agenda for violence-reduction policies."]
+  ];
+  const tl = a => a.map(([y, r, o, d]) => `<li><span class="yr">${esc(y)}</span><div><b>${esc(r)}</b> · <span class="org">${esc(o)}</span><p>${esc(d)}</p></div></li>`).join('');
+  document.getElementById('teach').innerHTML = tl(teach);
+  document.getElementById('exp').innerHTML = tl(exp);
+
+  // Copy email button
+  const copyBtn = document.getElementById('copyEmail');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText('natalia.galvisarias@manchester.ac.uk');
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => copyBtn.textContent = 'Copy', 2000);
+  });
+
+  // Light / Dark theme toggle
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.dataset.theme === 'dark' || (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = isDark ? 'light' : 'dark';
+  });
+
+  // Active nav highlight
+  const links = [...document.querySelectorAll('#navlinks a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id], article#jmp').forEach(x => io.observe(x));
+}
+</script>
+</body>
+</html>
